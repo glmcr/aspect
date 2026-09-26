@@ -216,13 +216,18 @@ namespace aspect
 
           static constexpr const double KBARS_2_PASCALS= KBARS_2_GPA*GPA_2_PASCALS;
 
-          // --- ~2.5Kb is the lithostatic pressure at the oceanic moho depth (~7km)
+          // --- ~2.5Kb is the lithostatic pressure at the oceanic moho depth of 9km 
+          //     BUT only if we use the 2900 kg/m3 density of the MRB oceanic crust at 273K.
+          //     When we use the 2800 kg/m3 density which is more realistic for the hot new
+          //     oceanic crust then the pressure is rather ~1.9 Kb for a 7km thickness.
+          //
           //     It is used to separate the transformation of the upwelling asthenosphere
-          //     to lithospheric mantle (p>2.5Kb, Harzburgite) from the transformation
+          //     to lithospheric mantle (p>1.875 Kb, Harzburgite) from the transformation
           //     of the asthenosphere to the basalts-gabbros of the oceanic crust
-          //     (p<2.5Kb). Note that the temperature should also be <= LAB_TEMPERATURE_IN_KELVINS
+          //     (p<1.875Kb). Note that the temperature should also be <= LAB_TEMPERATURE_IN_KELVINS
           //     to allow those transformation to take place under an active oceanic ridge.
-          static constexpr const double MOHO_PRESSURE_PASCALS= KBARS_2_PASCALS * 2.5; //GPA_2_PASCALS * 0.25;
+          //static constexpr const double MOHO_PRESSURE_PASCALS= KBARS_2_PASCALS * 2.5; //GPA_2_PASCALS * 0.25;
+          static constexpr const double MOHO_PRESSURE_PASCALS= KBARS_2_PASCALS * 1.875; 
 
           // --- Max. pressure at which oc. lith. mantle can be formed from
           //     the solid residue (i.e. harzburgite) of the partial fusion
