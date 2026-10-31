@@ -218,6 +218,9 @@ namespace aspect
         const unsigned int asth_mtl_idx=
 	  this->Composition<dim>::introspection().compositional_index_for_name(ASTHENOSPHERIC_MANTLE_NID);
 
+        const unsigned int lab_melt_layer_idx=
+	  this->Composition<dim>::introspection().compositional_index_for_name(LAB_MELT_LAYER_NID);        
+
 	// --- partially melted ssz asth.
         const unsigned int pm_ssz_asth_mtl_idx=
           this->Composition<dim>::introspection().compositional_index_for_name(PARTIALLY_MELTED_SSZ_ASTH_NID);
@@ -409,8 +412,6 @@ namespace aspect
 	//     part_compo_props[acc_tot_strain_idx]=
 	//       part_compo_props[acc_ninit_plastic_strain_idx]= 0.0;
 	//   }
-
-        
 	
 	//--- Now check if the marker distance from the sides is far enough
 	//    to allow metam. changes because it seems that we have some unwanted
@@ -591,6 +592,14 @@ namespace aspect
 	  {
 	    lusiMaterialChange(part_compo_props, asth_mtl_idx, pm_ssz_asth_mtl_idx, 0.0, 1.0);
             lusiMaterialChange(part_compo_props, asth_olm_hyb_mat_idx, pm_ssz_asth_mtl_idx, 0.0, 1.0);
+
+            // --- Transform also the LAB melt layer (if any) to partially melted SSZ asthenosphere if
+            //     pressure is < sszMtcPT7.getPressureInMPa() which is normally the same maximum pressure
+            //     where OLM MRB and OLM SSZ can appear at first.
+            if (pressureInMPa_here < sszMtcPT7.getPressureInMPa())
+              {
+                lusiMaterialChange(part_compo_props, lab_melt_layer_idx, pm_ssz_asth_mtl_idx, 0.0, 1.0);
+              }
             
             // // --- Transform also the p.m. MORB asth. (if any) to partially melted SSZ asthenosphere
 	    // //     but only if the acc. tot. strain is > 12.0
@@ -611,6 +620,14 @@ namespace aspect
 	  {
 	    lusiMaterialChange(part_compo_props, asth_mtl_idx, pm_mrb_asth_mtl_idx, 0.0, 1.0);
 	    lusiMaterialChange(part_compo_props, asth_olm_hyb_mat_idx, pm_mrb_asth_mtl_idx, 0.0, 1.0);
+
+            // --- Transform also the LAB melt layer (if any) to partially melted MRB asthenosphere if
+            //     pressure is < sszMtcPT7.getPressureInMPa() which is normally the same maximum pressure
+            //     where OLM MRB and OLM SSZ can appear at first.
+            if (pressureInMPa_here < sszMtcPT7.getPressureInMPa())
+              {
+                lusiMaterialChange(part_compo_props, lab_melt_layer_idx, pm_mrb_asth_mtl_idx, 0.0, 1.0);
+              }           
 	  }	
 	
 	// --- (p,T) conditions for which upwelling SSZ asth. partial melts transforms to SSZ crust.

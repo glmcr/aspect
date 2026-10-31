@@ -143,6 +143,8 @@ namespace aspect
           //inline
           static constexpr const char* ASTHENOSPHERIC_MANTLE_NID= "asthenosphere";
 
+          static constexpr const char* LAB_MELT_LAYER_NID= "labMeltLayer";
+
           // ---
           //inline
           static constexpr const char* MRB_LITHOSPHERIC_MANTLE_NID= "oceanicLithMantleMRB";
