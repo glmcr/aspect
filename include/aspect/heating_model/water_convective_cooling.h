@@ -51,6 +51,7 @@ namespace aspect
       public:
 
         static constexpr const double WATER_CONVECTIVE_COOLING_MAX_PRESSURE= 0.25*1e9;
+        static constexpr const double WATER_CONVECTIVE_COOLING_FACTOR= 5.e2; // 1e3
         
         /**
          * Compute the heating model outputs for this class.

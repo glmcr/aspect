@@ -72,8 +72,10 @@ namespace aspect
               // --- Borrowing the latent heat of fusion cooling here.
               heating_model_outputs.heating_source_terms[q] = std::min(1.0,ridge_mat_compo_total) *
                                                               material_model_outputs.densities[q] *
-                                                              material_model_inputs.temperature[q] * 
-                                                              1e3 * material_model_outputs.thermal_expansion_coefficients[q] * velo_gravity_dot_prod;
+                                                              material_model_inputs.temperature[q] *
+                                                              WATER_CONVECTIVE_COOLING_FACTOR *
+                                                              material_model_outputs.thermal_expansion_coefficients[q] * velo_gravity_dot_prod;
+              // TOO STRONG: 1e3 * material_model_outputs.thermal_expansion_coefficients[q] * velo_gravity_dot_prod;
             }
         }
     }
