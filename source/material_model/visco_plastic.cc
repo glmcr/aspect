@@ -273,8 +273,27 @@ namespace aspect
     template <int dim>
     void
     ViscoPlastic<dim>::
+    apply_lusi_ref_T(const MaterialModel::MaterialModelInputs<dim> &in,
+                                  MaterialModel::MaterialModelOutputs<dim> &out) const
+    {
+      EquationOfStateOutputs<dim> eos_outputs (this->introspection().get_number_of_fields_of_type(CompositionalFieldDescription::chemical_composition)+1);
+
+      for (unsigned int i=0; i < in.n_evaluation_points(); ++i)
+        {
+          equation_of_state.evaluate_lusi(in, i, eos_outputs);
+
+          const std::vector<double> volume_fractions = MaterialUtilities::compute_only_composition_fractions(in.composition[i],
+                                                       this->introspection().chemical_composition_field_indices());         
+
+          out.densities[i] = MaterialUtilities::average_value (volume_fractions, eos_outputs.densities, MaterialUtilities::arithmetic);
+        }
+    }
+
+    template <int dim>
+    void
+    ViscoPlastic<dim>::
     apply_lusi_thermal_stuff(const MaterialModel::MaterialModelInputs<dim> &in,
-                               MaterialModel::MaterialModelOutputs<dim> &out) const
+                                  MaterialModel::MaterialModelOutputs<dim> &out) const
     {
 
       const double THERMAL_EXP_LOW_T_IN_K_THRESHOLD= 500.0;

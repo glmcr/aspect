@@ -58,8 +58,39 @@ namespace aspect
           }
       }
 
+      
+      template <int dim>
+      void
+      MulticomponentIncompressible<dim>::
+      evaluate_lusi(const MaterialModel::MaterialModelInputs<dim> &in,
+                    const unsigned int input_index,
+                    MaterialModel::EquationOfStateOutputs<dim> &out) const
+      {
 
+        // G. Mercier note: we are using a custom incompressible formulation with adiabatic heating
+        //                  but we cannot use the "normal" mantle adiabat T (too high) for what we want to do
+        //                  for densities so we are using the reference_T directly here.
+        //
+        // If adiabatic heating is used, the reference temperature used to calculate density should be the adiabatic
+        // temperature at the current position. This definition is consistent with the Extended Boussinesq Approximation.
+        //const double reference_temperature = (this->include_adiabatic_heating()
+        //                                      ?
+        //                                      this->get_adiabatic_conditions().temperature(in.position[input_index])
+        //                                      :
+        //                                      reference_T);
 
+        for (unsigned int c=0; c < out.densities.size(); ++c)
+          {
+            out.densities[c] = densities[c] * (1 - thermal_expansivities[c] * (in.temperature[input_index] - reference_T));
+            out.thermal_expansion_coefficients[c] = thermal_expansivities[c];
+            out.specific_heat_capacities[c] = specific_heats[c];
+            out.compressibilities[c] = 0.0;
+            out.entropy_derivative_pressure[c] = 0.0;
+            out.entropy_derivative_temperature[c] = 0.0;
+          }
+      }
+
+      
       template <int dim>
       bool
       MulticomponentIncompressible<dim>::

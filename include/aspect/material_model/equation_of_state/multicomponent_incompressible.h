@@ -63,6 +63,10 @@ namespace aspect
                         const unsigned int input_index,
                         MaterialModel::EquationOfStateOutputs<dim> &out) const;
 
+          void evaluate_lusi(const MaterialModel::MaterialModelInputs<dim> &in,
+                             const unsigned int input_index,
+                             MaterialModel::EquationOfStateOutputs<dim> &out) const;        
+
           /**
            * Return whether the model is compressible or not. Incompressibility
            * does not necessarily imply that the density is constant; rather, it
