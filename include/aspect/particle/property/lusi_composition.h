@@ -237,7 +237,7 @@ namespace aspect
 	  // --- Approx lithos. pressure of a 1.5km column of oceanic sediments.
 	  static constexpr const double SEDS_POUR_PRESSURE_THRESHOLD_PASCALS= KBARS_2_PASCALS * 0.4;
 
-	  static constexpr const double NO_MTC_ON_DISTANCE_FROM_SIDES= 150e3;
+	  static constexpr const double NO_MTC_ON_DISTANCE_FROM_SIDES= 0.0 //150e3;
 
           // --- Temperature under which the cooling asth. transform to an hybrid material
           //     that has the same thermal properties as the OLM but the same WOL rheology
