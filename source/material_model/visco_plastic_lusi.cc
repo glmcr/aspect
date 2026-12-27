@@ -41,6 +41,12 @@ namespace aspect
       // --- Need to use the normal generic evaluate method of the ViscoPlastic super class
       ViscoPlastic<dim>::evaluate(in,out);
 
+      // --- apply the LUSI ad-hoc code that deals with the
+      //     usage of the real T AND the ref. T to determine the real density
+      //     (aspect does not allow to use the real T for calculating the density
+      //      if we are using the adiabatic heating in the EBA custom context)
+      ViscoPlastic<dim>::apply_lusi_ref_T(in,out);
+
       // // --- apply the LUSI ad-hoc code that deals with
       // //     the variation of the thermal expansivity and diffusivity
       // //     of the SI materials.
