@@ -45,7 +45,10 @@ namespace aspect
       //     usage of the real T AND the ref. T to determine the real density
       //     (aspect does not allow to use the real T for calculating the density
       //      if we are using the adiabatic heating in the EBA custom context)
-      ViscoPlastic<dim>::apply_lusi_ref_T(in,out);
+      //     Use 0.0 for the 2nd arg to apply_lusi_ref_T without having density
+      //     to depend on pressure.
+      ViscoPlastic<dim>::apply_lusi_ref_T(in,5e-12,out);
+      //ViscoPlastic<dim>::apply_lusi_ref_T(in,0.0,out);   
 
       // // --- apply the LUSI ad-hoc code that deals with
       // //     the variation of the thermal expansivity and diffusivity

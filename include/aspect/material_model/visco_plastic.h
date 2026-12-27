@@ -186,6 +186,7 @@ namespace aspect
                       MaterialModel::MaterialModelOutputs<dim> &out) const override;
 
         void apply_lusi_ref_T(const MaterialModel::MaterialModelInputs<dim> &in,
+                              const double adHocCompressibility,
                               MaterialModel::MaterialModelOutputs<dim> &out) const ;
 
         void apply_lusi_thermal_stuff(const MaterialModel::MaterialModelInputs<dim> &in,

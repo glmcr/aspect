@@ -64,6 +64,7 @@ namespace aspect
       MulticomponentIncompressible<dim>::
       evaluate_lusi(const MaterialModel::MaterialModelInputs<dim> &in,
                     const unsigned int input_index,
+                    const double adHocCompressibility, // --- Must be 0.0 when we do not want density to depend on pressure.
                     MaterialModel::EquationOfStateOutputs<dim> &out) const
       {
 
@@ -81,7 +82,14 @@ namespace aspect
 
         for (unsigned int c=0; c < out.densities.size(); ++c)
           {
-            out.densities[c] = densities[c] * (1 - thermal_expansivities[c] * (in.temperature[input_index] - reference_T));
+
+            // --- density depends on pressure if adHocCompressibility is not 0.0
+            //     101.5e3 is "normal" atmospheric pressure at the surface ("mean sea level")
+            //     which is the reference pressure for STP conditions
+            out.densities[c] = densities[c] * (1 - thermal_expansivities[c] *
+                                               (in.temperature[input_index] - reference_T) +
+                                               adHocCompressibility*(in.pressure[input_index]-101.5e3));
+            
             out.thermal_expansion_coefficients[c] = thermal_expansivities[c];
             out.specific_heat_capacities[c] = specific_heats[c];
             out.compressibilities[c] = 0.0;
