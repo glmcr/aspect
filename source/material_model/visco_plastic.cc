@@ -270,17 +270,19 @@ namespace aspect
         }
     }
 
+
     template <int dim>
     void
     ViscoPlastic<dim>::
     apply_lusi_ref_T(const MaterialModel::MaterialModelInputs<dim> &in,
-                                  MaterialModel::MaterialModelOutputs<dim> &out) const
+                     const double adHocCompressibility, // --- Must be 0.0 when we do not want density to depend on pressure.
+                     MaterialModel::MaterialModelOutputs<dim> &out) const
     {
       EquationOfStateOutputs<dim> eos_outputs (this->introspection().get_number_of_fields_of_type(CompositionalFieldDescription::chemical_composition)+1);
 
       for (unsigned int i=0; i < in.n_evaluation_points(); ++i)
         {
-          equation_of_state.evaluate_lusi(in, i, eos_outputs);
+          equation_of_state.evaluate_lusi(in, i, adHocCompressibility, eos_outputs);
 
           const std::vector<double> volume_fractions = MaterialUtilities::compute_only_composition_fractions(in.composition[i],
                                                        this->introspection().chemical_composition_field_indices());         

@@ -65,6 +65,7 @@ namespace aspect
 
           void evaluate_lusi(const MaterialModel::MaterialModelInputs<dim> &in,
                              const unsigned int input_index,
+                             const double adHocCompressibility,
                              MaterialModel::EquationOfStateOutputs<dim> &out) const;        
 
           /**
